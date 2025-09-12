@@ -1,0 +1,96 @@
+type: api_product
+version: v4.4.0
+data:
+  id: ee87bd6e-172b-4590-a606-b44332727b15
+  name: PizzaShackGet
+  context: /PizzaShackGet
+  version: v1
+  provider: admin
+  hasThumbnail: false
+  state: CREATED
+  enableSchemaValidation: false
+  isDefaultVersion: true
+  isRevision: false
+  revisionId: 0
+  responseCachingEnabled: false
+  cacheTimeout: 300
+  visibility: PUBLIC
+  visibleRoles: []
+  visibleTenants: []
+  accessControl: NONE
+  accessControlRoles: []
+  transport:
+   - http
+   - https
+  tags: []
+  policies:
+   - Unlimited
+  authorizationHeader: Authorization
+  apiKeyHeader: ApiKey
+  securityScheme:
+   - oauth_basic_auth_api_key_mandatory
+   - oauth2
+  subscriptionAvailability: ALL_TENANTS
+  subscriptionAvailableTenants: []
+  additionalProperties: []
+  additionalPropertiesMap: {}
+  businessInformation: {}
+  corsConfiguration:
+    corsConfigurationEnabled: false
+    accessControlAllowOrigins:
+     - '*'
+    accessControlAllowCredentials: false
+    accessControlAllowHeaders:
+     - authorization
+     - Access-Control-Allow-Origin
+     - Content-Type
+     - SOAPAction
+     - apikey
+     - Internal-Key
+    accessControlAllowMethods:
+     - GET
+     - PUT
+     - POST
+     - DELETE
+     - PATCH
+     - OPTIONS
+  createdTime: "1757688757486"
+  lastUpdatedTime: 2025-09-12 15:52:37.577
+  lastUpdatedTimestamp: "1757688757577"
+  gatewayVendor: wso2
+  apis:
+   -
+    name: PizzaShackAPI
+    apiId: 9ba3ba63-e51f-4b0d-a947-4efd0fe7baf3
+    version: 1.0.0
+    operations:
+     -
+      id: ""
+      target: /menu
+      verb: GET
+      authType: Application & Application User
+      throttlingPolicy: Unlimited
+      scopes: []
+      usedProductIds: []
+      operationPolicies:
+        request: []
+        response: []
+        fault: []
+     -
+      id: ""
+      target: "/order/{orderId}"
+      verb: GET
+      authType: Application & Application User
+      throttlingPolicy: Unlimited
+      scopes: []
+      usedProductIds: []
+      operationPolicies:
+        request: []
+        response: []
+        fault: []
+  scopes: []
+  categories: []
+  workflowStatus: CREATED
+  audiences:
+   - all
+  egress: false

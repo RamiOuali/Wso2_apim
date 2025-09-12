@@ -1,0 +1,149 @@
+openapi: 3.0.1
+info:
+  title: PizzaShackGet
+  version: v1
+servers:
+ -
+  url: /
+security:
+ -
+  default: []
+paths:
+  /menu:
+    get:
+      description: Return a list of available menu items
+      responses:
+        "200":
+          description: OK. List of APIs is returned.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MenuItem"
+        "406":
+          description: Not Acceptable. The requested media type is not supported
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      security:
+       -
+        default: []
+      x-auth-type: Application & Application User
+      x-throttling-tier: Unlimited
+  /order/{orderId}:
+    get:
+      description: Get details of an Order
+      parameters:
+       -
+        name: orderId
+        in: path
+        description: Order Id
+        required: true
+        style: simple
+        explode: false
+        schema:
+          type: string
+          format: string
+      responses:
+        "200":
+          description: OK Requested Order will be returned
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "404":
+          description: Not Found. Requested API does not exist.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "406":
+          description: Not Acceptable. The requested media type is not supported
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+      security:
+       -
+        default: []
+      x-auth-type: Application & Application User
+      x-throttling-tier: Unlimited
+components:
+  schemas:
+    Order:
+      title: Pizza Order
+      required:
+       - orderId
+      properties:
+        customerName:
+          type: string
+        delivered:
+          type: boolean
+        address:
+          type: string
+        pizzaType:
+          type: string
+        creditCardNumber:
+          type: string
+        quantity:
+          type: number
+        orderId:
+          type: string
+    ErrorListItem:
+      title: Description of individual errors that may have occurred during a request.
+      required:
+       - code
+       - message
+      properties:
+        message:
+          type: string
+          description: Description about individual errors occurred
+        code:
+          type: integer
+          format: int64
+    Error:
+      title: Error object returned with 4XX HTTP status
+      required:
+       - code
+       - message
+      properties:
+        message:
+          type: string
+          description: Error message.
+        error:
+          type: array
+          description: If there are more than one error list them out. Ex. list out validation errors by each field.
+          items:
+            $ref: "#/components/schemas/ErrorListItem"
+        description:
+          type: string
+          description: A detail description about the error message.
+        code:
+          type: integer
+          format: int64
+        moreInfo:
+          type: string
+          description: Preferably an url with more details about the error.
+    MenuItem:
+      title: Pizza menu Item
+      required:
+       - name
+      properties:
+        price:
+          type: string
+        description:
+          type: string
+        name:
+          type: string
+        image:
+          type: string
+  securitySchemes:
+    default:
+      type: oauth2
+      flows:
+        implicit:
+          authorizationUrl: https://test.com
+          scopes: {}
+          x-scopes-bindings: {}
